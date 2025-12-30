@@ -1,0 +1,151 @@
+body {
+  background-image: url("img/bg.jpg");
+  background-size: cover;
+  background-position: center;
+  color: azure;
+  font-family: sans-serif;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+#header {
+  margin-top: 1rem;
+  justify-content: center;
+  align-items: center;
+}
+
+#tree-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  margin-top: 3rem;
+  height: 70vh;
+}
+
+#tree {
+  width: 55rem;
+  z-index: 1;
+  user-select: none;
+  pointer-events: none;
+}
+
+#star {
+  font-size: 7rem;
+  margin-left: -2rem;
+  cursor: pointer;
+  margin-bottom: -4rem;
+  z-index: 3;
+}
+
+#decorations {
+  position: absolute;
+  margin-left: auto;
+  margin-right: auto;
+  top: 4rem;
+  width: 33rem;
+  height: 40rem;
+  z-index: 2;
+}
+
+.ornament {
+  position: absolute;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  z-index: 5;
+}
+
+#ornament-tray {
+  position: fixed;
+  top: 20%;
+  right: 0;
+  width: 15rem;
+  height: 60%;
+  transform: translateX(13rem); 
+  background: rgba(0, 0, 0, 0.6);
+  border-left: 2px solid white;
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+  color: white;
+  transition: transform 0.3s ease;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#ornament-tray:hover {
+  transform: translateX(0);
+}
+
+#tray-tab {
+  position: absolute;
+  left: -5rem;
+  top: 40%;
+  width: 6rem;
+  height: 3rem;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid white;
+  border-right: none;
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+  font-size: 1.5rem;
+  line-height: 3rem;
+  cursor: pointer;
+  text-align: center;
+}
+
+#ornament-selection {
+  margin-top: 4rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-start;
+  gap: 0.5rem;
+  overflow-y: auto;
+  width: 90%;
+}
+
+.tray-ornament {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  cursor: grab;
+  background-color: rgba(255, 255, 255, 0.1);
+  transition: transform 0.2s ease-in-out;
+}
+
+.tray-ornament:active {
+  cursor: grabbing;
+  transform: scale(1.1);
+}
+
+.dragover {
+  outline: 3px dashed #fff;
+}
+
+#trash-can {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 5rem;
+  height: 5rem;
+  font-size: 3rem;
+  text-align: center;
+  line-height: 5rem;
+  background: rgba(0, 0, 0, 0.6);
+  border: 2px solid white;
+  border-radius: 10px;
+  z-index: 20;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+#trash-can.dragover {
+  background: rgba(255, 0, 0, 0.7);
+  transform: scale(1.1);
+}
